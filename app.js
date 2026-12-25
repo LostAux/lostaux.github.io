@@ -28,15 +28,53 @@ const productionCredit = `
   <span>Editor · Colorist</span>`;
 
 const inquiry = document.querySelector(".inquiry");
-const message = inquiry.querySelector("textarea");
 const feedback = inquiry.querySelector("[role=status]");
+const sendButton = inquiry.querySelector('button[type="submit"]');
+const requiredText = Array.from(inquiry.querySelectorAll('input[type="text"], textarea'));
+let sendingInquiry = false;
+function validateInquiry() {
+  for (const field of requiredText) {
+    field.setCustomValidity(field.value.trim() ? "" : "Please complete this field.");
+  }
+}
 inquiry.addEventListener("input", () => {
-  message.setCustomValidity(message.value.trim() ? "" : "Enter a message.");
-  feedback.textContent = "Local demo. Message delivery is disabled.";
+  validateInquiry();
+  if (!sendingInquiry) feedback.textContent = "";
 });
-inquiry.addEventListener("submit", (event) => {
+inquiry.addEventListener("submit", async (event) => {
   event.preventDefault();
-  feedback.textContent = "Your message passed validation. This local demo sends nothing.";
+  if (sendingInquiry) return;
+  validateInquiry();
+  if (!inquiry.reportValidity()) return;
+  sendingInquiry = true;
+  sendButton.disabled = true;
+  feedback.textContent = "Sending your message…";
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 20000);
+  try {
+    const response = await fetch(inquiry.action, {
+      method: "POST",
+      body: new FormData(inquiry),
+      headers: { Accept: "application/json" },
+      signal: controller.signal,
+    });
+    const result = await response.json().catch(() => null);
+    if (response.ok && result?.ok === true) {
+      inquiry.reset();
+      for (const field of requiredText) field.setCustomValidity("");
+      feedback.textContent = "Message sent. Thank you for reaching out.";
+    } else {
+      feedback.textContent = response.ok
+        ? "Delivery could not be confirmed. Please use the call link if needed."
+        : "Message wasn't sent. Please check your details and try again.";
+    }
+  } catch {
+    feedback.textContent = "Delivery could not be confirmed. Please use the call link if needed.";
+  } finally {
+    clearTimeout(timeout);
+    sendingInquiry = false;
+    sendButton.disabled = false;
+  }
 });
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");

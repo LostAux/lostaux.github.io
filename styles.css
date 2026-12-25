@@ -242,11 +242,15 @@ h1, h2, p { margin-top: 0; }
 .contact .eyebrow { grid-row: 1 / span 2; }
 .about h2, .contact h2 { max-width: 12ch; margin-bottom: 1.8rem; }
 .contact > p:not(.eyebrow) { max-width: 42rem; color: var(--muted); font-size: clamp(1.05rem, 1.6vw, 1.25rem); }
-.inquiry { grid-column: 2; display: grid; gap: .75rem; max-width: 42rem; margin-top: 1.5rem; }
+.inquiry { grid-column: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .375rem .75rem; max-width: 42rem; margin-top: 1.5rem; }
+.inquiry > * { grid-column: 1 / -1; }
+.inquiry > .inquiry-field { grid-column: auto; display: grid; gap: .375rem; min-width: 0; }
+.inquiry input { min-width: 0; }
+.inquiry button:disabled { opacity: .65; cursor: wait; }
 .inquiry input, .inquiry textarea { width: 100%; background: var(--surface-soft); color: var(--ink); border: 1px solid var(--dim); padding: .75rem; }
 .inquiry textarea { resize: vertical; }
 .inquiry button { font-family: var(--display); font-weight: 700; letter-spacing: -.025em; justify-self: start; margin-top: .75rem; padding: .75rem 1.25rem; background: var(--accent); color: var(--surface); border: 0; cursor: pointer; }
-.inquiry p { color: var(--muted); margin-bottom: .75rem; }
+.inquiry p { color: var(--muted); margin-bottom: .75rem; min-height: 1.5em; }
 .inquiry a { color: var(--accent); }
 footer { display: flex; align-items: center; justify-content: space-between; padding: 2rem clamp(1.5rem, 4vw, 4.5rem); border-top: 1px solid var(--line); color: var(--dim); }
 footer p { margin: 0; }

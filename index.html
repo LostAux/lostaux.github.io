@@ -83,13 +83,21 @@
         <p class="eyebrow">Inquiries</p>
         <h2 id="contact-title">Let’s make your product memorable.</h2>
         <p>I’d love to hear what you’re working on. Tell me about your product, who you want to reach and the timeline and budget you have in mind. Let’s talk about what we can make together.</p>
-        <form class="inquiry" aria-describedby="inquiry-status">
-          <label for="reply">Your email</label>
-          <input id="reply" type="email" autocomplete="email" required />
+        <form class="inquiry" action="https://formspree.io/f/xaejanng" method="post" aria-describedby="inquiry-status">
+          <div class="inquiry-field">
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required />
+          </div>
+          <div class="inquiry-field">
+            <label for="reply">Your email</label>
+            <input id="reply" name="email" type="email" autocomplete="email" required />
+          </div>
+          <label for="subject">Subject</label>
+          <input id="subject" name="subject" type="text" required />
           <label for="message">Message</label>
-          <textarea id="message" rows="5" required></textarea>
+          <textarea id="message" name="message" rows="3" required></textarea>
           <button type="submit">Send message</button>
-          <p id="inquiry-status" role="status">Local demo. Message delivery is disabled.</p>
+          <p id="inquiry-status" role="status" aria-live="polite"></p>
           <a class="text-link" href="tel:+19803545767">Call 980 354 5767</a>
         </form>
       </section>
